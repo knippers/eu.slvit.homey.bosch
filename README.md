@@ -1,4 +1,4 @@
-# Bosch Heat Pump for Homey
+# Bosch Compress for Homey
 
 Shows what a Bosch Compress 5800i heat pump is doing in Homey, through the local API of its K 40 RF module. It works over your own network, without a cloud account.
 
@@ -58,7 +58,7 @@ To update later, run `git pull`, `npm install` and `homey app install` again.
 
 ## Add the heat pump
 
-1. In the Homey app, add a device and choose **Bosch Heat Pump**.
+1. In the Homey app, add a device and choose **Bosch Compress**.
 2. Tap the magnifier to find the module, or type its IP address.
 3. Scan the QR code on the module, or type the login and password from the label.
 4. Press the **WLAN** and **Wireless** buttons on the module together for 1 second. The LEDs blink blue.

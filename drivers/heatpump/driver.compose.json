@@ -4,6 +4,8 @@
     "nl": "Compress 5800i warmtepomp"
   },
   "class": "heatpump",
+  "platforms": ["local"],
+  "connectivity": ["lan"],
   "capabilities": [
     "measure_power",
     "meter_power",

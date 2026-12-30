@@ -5,7 +5,7 @@ class BoschHeatPumpApp extends Homey.App {
   readonly scans = new ScanInbox();
 
   async onInit() {
-    this.log("Bosch Heat Pump app has been initialized");
+    this.log("Bosch Compress app has been initialized");
   }
 }
 

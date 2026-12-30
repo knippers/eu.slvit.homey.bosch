@@ -1,4 +1,4 @@
-# Bosch Heat Pump for Homey
+# Bosch Compress for Homey
 
 Homey app (SDK v3, TypeScript, Homey Compose) that reads a Bosch Compress 5800i through the local API of its K 40 RF module. Proof of concept, one driver: `heatpump`. See README.md for installation and pairing.
 
@@ -61,6 +61,13 @@ Homey can only remove a custom capability from a paired device while the app sti
 - `/heatSources/hs1/pumpVolumeFlow` returns 65535 at low flow.
 - `/signals/*` is undocumented.
 - Read one path at a time, to go easy on the module.
+
+## Homey App Store
+
+- `README.txt` and `README.nl.txt` are the store texts: one or two plain paragraphs, without links, lists or Markdown. `README.md` is for GitHub.
+- The name has at most four words, without "Homey" or a protocol name. The description does not repeat the name or the store text.
+- The images are 3D renders made for this app. No logos, Bosch product photos or Homey hardware.
+- Check with `homey app validate --level publish`. `verified` is for verified companies, but the app passes that too.
 
 ## Rules
 

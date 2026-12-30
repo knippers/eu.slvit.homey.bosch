@@ -4,10 +4,10 @@
   "compatibility": ">=12.0.0",
   "sdk": 3,
   "platforms": ["local"],
-  "name": { "en": "Bosch Heat Pump", "nl": "Bosch Warmtepomp" },
+  "name": { "en": "Bosch Compress" },
   "description": {
-    "en": "Follow your Bosch heat pump over your own network.",
-    "nl": "Volg je Bosch warmtepomp via je eigen netwerk."
+    "en": "A warm home, in clear numbers",
+    "nl": "Een warm huis, in heldere cijfers"
   },
   "category": ["climate", "energy"],
   "permissions": [],
@@ -20,6 +20,9 @@
     "xlarge": "/assets/images/xlarge.png"
   },
   "author": { "name": "Daniel Knippers", "email": "daniel@knippers.eu" },
+  "support": "https://github.com/knippers/eu.slvit.homey.bosch/issues",
+  "source": "https://github.com/knippers/eu.slvit.homey.bosch",
+  "bugs": { "url": "https://github.com/knippers/eu.slvit.homey.bosch/issues" },
   "brandColor": "#007BC0",
   "tags": {
     "en": ["bosch", "heat pump", "compress", "5800i", "k 40 rf", "heating"],
