@@ -1,0 +1,69 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Operating mode",
+    "nl": "Bedrijfsmodus"
+  },
+  "values": [
+    {
+      "id": "off",
+      "title": {
+        "en": "Off",
+        "nl": "Uit"
+      }
+    },
+    {
+      "id": "heating",
+      "title": {
+        "en": "Heating",
+        "nl": "Verwarmen"
+      }
+    },
+    {
+      "id": "cooling",
+      "title": {
+        "en": "Cooling",
+        "nl": "Koelen"
+      }
+    },
+    {
+      "id": "dhw",
+      "title": {
+        "en": "Hot water",
+        "nl": "Warm water"
+      }
+    },
+    {
+      "id": "pool",
+      "title": {
+        "en": "Pool",
+        "nl": "Zwembad"
+      }
+    },
+    {
+      "id": "pool_heat",
+      "title": {
+        "en": "Pool and heating",
+        "nl": "Zwembad en verwarmen"
+      }
+    },
+    {
+      "id": "defrost",
+      "title": {
+        "en": "Defrosting",
+        "nl": "Ontdooien"
+      }
+    },
+    {
+      "id": "alarm",
+      "title": {
+        "en": "Alarm",
+        "nl": "Alarm"
+      }
+    }
+  ],
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/status.svg"
+}

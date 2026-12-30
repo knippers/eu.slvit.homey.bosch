@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Heat produced",
+    "nl": "Geleverde warmte"
+  },
+  "units": {
+    "en": "kWh"
+  },
+  "decimals": 1,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/heat.svg"
+}

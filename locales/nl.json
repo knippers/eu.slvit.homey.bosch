@@ -1,0 +1,60 @@
+{
+  "pair": {
+    "title": "Verbind je warmtepomp",
+    "subtitle": "Via de K 40 RF-module",
+    "scan": "Scan de QR-code",
+    "scan_ok": "Login en wachtwoord gelezen. Vergelijk ze met het label.",
+    "scan_partial": "De code is gelezen, maar de login of het wachtwoord is niet herkend. Vul het ontbrekende veld in.",
+    "scan_raw": "Toon de gescande tekst",
+    "scan_raw_warning": "Hier kan je wachtwoord in staan. Deel deze tekst niet.",
+    "login": "Login",
+    "password": "Wachtwoord (Pass)",
+    "password_hint": "Met of zonder streepjes.",
+    "host": "IP-adres",
+    "step3_title": "3. Druk op de knoppen en verbind",
+    "step3_text": "Druk de knoppen WLAN en Wireless op de module samen 1 seconde in. De leds knipperen blauw. Druk binnen 5 minuten op Verbinden.",
+    "connect": "Verbinden",
+    "connected": "Verbonden",
+    "not_connected": "Niet verbonden",
+    "continue": "Doorgaan",
+    "info_product": "Toestel",
+    "info_type": "Type",
+    "info_module": "Module",
+    "info_firmware": "Firmware van de module",
+    "info_metrics": "Meetwaarden voor Homey",
+    "metrics_count": "__found__ van __total__",
+    "types": {
+      "air_water": "Lucht-water",
+      "liquid_water": "Vloeistof-water",
+      "exhaustAir_water": "Afvoerlucht-water"
+    },
+    "find_title": "1. Zoek de module",
+    "search": "Zoek de module",
+    "searching": "Zoeken in je netwerk…",
+    "found": "__name__ gevonden.",
+    "found_more": "Meer dan één module gevonden. Kies de jouwe.",
+    "not_found": "Geen module gevonden. Controleer of hij in hetzelfde netwerk zit als Homey, of zoek het IP-adres op in je router.",
+    "label_title": "2. Neem het label over",
+    "label_text": "De QR-code staat op de voorkant van de K 40 RF-module, naast het netwerklampje. De login en het wachtwoord zitten erin. Ze staan ook op het label en op de sticker van het informatieblad, als je liever typt.",
+    "info_api": "API-versie",
+    "scan_waiting": "Scan de code op de pagina die opent. Kom daarna hier terug.",
+    "scan_unavailable": "De scanner is niet beschikbaar. Typ de gegevens over."
+  },
+  "errors": {
+    "button_not_pressed": "De module wacht op de knoppen. Druk WLAN en Wireless samen 1 seconde in en druk binnen 5 minuten opnieuw op Verbinden.",
+    "wrong_credentials": "De login of het wachtwoord klopt niet. Vergelijk ze met het label op de module.",
+    "token_rejected": "De module accepteert deze verbinding niet meer. Druk op de knoppen van de module en verbind opnieuw.",
+    "token_list_full": "De module heeft geen plaats voor nog een verbinding. Verwijder eerst de toegang van een andere app of integratie.",
+    "unreachable": "Homey kan de module niet bereiken. Controleer het IP-adres en of de module firmware 15.00.01 of nieuwer heeft.",
+    "unexpected_response": "De module gaf een onverwacht antwoord. Probeer het over een minuut opnieuw.",
+    "not_found": "De module meldt geen firmwareversie, dus Homey kan hem niet gebruiken.",
+    "host_invalid": "Vul het IP-adres van de module in, bijvoorbeeld 192.168.1.50.",
+    "credentials_missing": "Vul de login en het wachtwoord van het label in.",
+    "connect_first": "Verbind eerst met de module."
+  },
+  "device": {
+    "pair_again": "De module accepteert deze verbinding niet meer. Voeg de warmtepomp opnieuw toe en druk op Verbinden. Je apparaat en de geschiedenis blijven bestaan.",
+    "unreachable": "Homey kan de K 40 RF-module niet bereiken. Controleer of hij aan staat en het IP-adres uit de apparaatinstellingen heeft.",
+    "read_only": "Dit kan alleen worden uitgelezen. Pas het aan op de warmtepomp of in de Bosch-app."
+  }
+}

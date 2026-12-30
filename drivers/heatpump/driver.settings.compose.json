@@ -1,0 +1,27 @@
+[
+  {
+    "id": "ip_address",
+    "type": "text",
+    "label": { "en": "IP address of the module", "nl": "IP-adres van de module" },
+    "hint": {
+      "en": "Homey updates this by itself when it finds the module on your network.",
+      "nl": "Homey past dit zelf aan als hij de module in je netwerk vindt."
+    },
+    "value": ""
+  },
+  {
+    "id": "poll_interval",
+    "type": "number",
+    "label": { "en": "Update interval", "nl": "Ververs elke" },
+    "units": { "en": "seconds", "nl": "seconden" },
+    "value": 60,
+    "min": 30,
+    "max": 3600
+  },
+  {
+    "id": "firmware",
+    "type": "label",
+    "label": { "en": "Module firmware", "nl": "Firmware van de module" },
+    "value": "-"
+  }
+]

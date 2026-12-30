@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "System pressure",
+    "nl": "Systeemdruk"
+  },
+  "units": {
+    "en": "bar"
+  },
+  "decimals": 1,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/pressure.svg"
+}

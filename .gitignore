@@ -1,0 +1,5 @@
+/env.json
+/node_modules/
+/.homeybuild/
+/.claude/settings.local.json
+.DS_Store

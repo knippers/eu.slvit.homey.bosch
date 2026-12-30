@@ -1,0 +1,150 @@
+{
+  "name": {
+    "en": "Compress 5800i Heat Pump",
+    "nl": "Compress 5800i warmtepomp"
+  },
+  "class": "heatpump",
+  "capabilities": [
+    "measure_power",
+    "meter_power",
+    "bosch_operating_mode",
+    "measure_temperature",
+    "target_temperature",
+    "measure_temperature.outdoor",
+    "measure_temperature.hot_water",
+    "target_temperature.hot_water",
+    "bosch_cop.today",
+    "bosch_cop.heating",
+    "bosch_heat_produced",
+    "bosch_compressor_speed",
+    "measure_power.heater",
+    "measure_temperature.flow",
+    "measure_temperature.flow_setpoint",
+    "measure_temperature.return",
+    "bosch_system_pressure",
+    "alarm_generic"
+  ],
+  "capabilitiesOptions": {
+    "measure_power": {
+      "title": {
+        "en": "Current power",
+        "nl": "Huidig vermogen"
+      },
+      "decimals": 0
+    },
+    "meter_power": {
+      "title": {
+        "en": "Electricity used",
+        "nl": "Stroomverbruik"
+      }
+    },
+    "measure_temperature": {
+      "title": {
+        "en": "Room temperature",
+        "nl": "Kamertemperatuur"
+      }
+    },
+    "target_temperature": {
+      "title": {
+        "en": "Room setpoint",
+        "nl": "Ingestelde kamertemperatuur"
+      },
+      "setable": false
+    },
+    "measure_temperature.outdoor": {
+      "title": {
+        "en": "Outdoor temperature",
+        "nl": "Buitentemperatuur"
+      }
+    },
+    "measure_temperature.hot_water": {
+      "title": {
+        "en": "Boiler temperature",
+        "nl": "Boilertemperatuur"
+      }
+    },
+    "target_temperature.hot_water": {
+      "title": {
+        "en": "Boiler setpoint",
+        "nl": "Ingestelde boilertemperatuur"
+      },
+      "setable": false,
+      "min": 0,
+      "max": 80
+    },
+    "bosch_cop.today": {
+      "title": {
+        "en": "COP today (heating)",
+        "nl": "COP vandaag (verwarming)"
+      }
+    },
+    "bosch_cop.heating": {
+      "title": {
+        "en": "COP heating",
+        "nl": "COP verwarming"
+      }
+    },
+    "measure_power.heater": {
+      "title": {
+        "en": "Electric heater power",
+        "nl": "Vermogen elektrisch element"
+      },
+      "decimals": 0
+    },
+    "measure_temperature.flow": {
+      "title": {
+        "en": "Flow temperature",
+        "nl": "Aanvoertemperatuur"
+      }
+    },
+    "measure_temperature.flow_setpoint": {
+      "title": {
+        "en": "Flow setpoint",
+        "nl": "Gewenste aanvoertemperatuur"
+      }
+    },
+    "measure_temperature.return": {
+      "title": {
+        "en": "Return temperature",
+        "nl": "Retourtemperatuur"
+      }
+    },
+    "alarm_generic": {
+      "title": {
+        "en": "Fault",
+        "nl": "Storing"
+      }
+    }
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "discovery": "k40rf",
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "connect"
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      },
+      "options": {
+        "singular": true
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ]
+}

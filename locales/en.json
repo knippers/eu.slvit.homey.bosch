@@ -1,0 +1,60 @@
+{
+  "pair": {
+    "title": "Connect your heat pump",
+    "subtitle": "Through the K 40 RF module",
+    "scan": "Scan the QR code",
+    "scan_ok": "Login and password read. Check them against the label.",
+    "scan_partial": "The code was read, but the login or password was not recognised. Fill in the missing field.",
+    "scan_raw": "Show the scanned text",
+    "scan_raw_warning": "This can contain your password. Do not share it.",
+    "login": "Login",
+    "password": "Password (Pass)",
+    "password_hint": "With or without hyphens.",
+    "host": "IP address",
+    "step3_title": "3. Press the buttons, then connect",
+    "step3_text": "Press the WLAN and Wireless buttons on the module together for 1 second. The LEDs blink blue. Press Connect within 5 minutes.",
+    "connect": "Connect",
+    "connected": "Connected",
+    "not_connected": "Not connected",
+    "continue": "Continue",
+    "info_product": "Appliance",
+    "info_type": "Type",
+    "info_module": "Module",
+    "info_firmware": "Module firmware",
+    "info_metrics": "Metrics for Homey",
+    "metrics_count": "__found__ of __total__",
+    "types": {
+      "air_water": "Air to water",
+      "liquid_water": "Liquid to water",
+      "exhaustAir_water": "Exhaust air to water"
+    },
+    "find_title": "1. Find the module",
+    "search": "Search for the module",
+    "searching": "Searching your network…",
+    "found": "__name__ found.",
+    "found_more": "More than one module found. Choose yours.",
+    "not_found": "No module found. Check that it is on the same network as Homey, or look up its IP address in your router.",
+    "label_title": "2. Copy the label",
+    "label_text": "The QR code is on the front of the K 40 RF module, next to the network light. It contains the login and password. They are also printed on the label and on the sticker of the information sheet, if you prefer to type.",
+    "info_api": "API version",
+    "scan_waiting": "Scan the code on the page that opened. Then return here.",
+    "scan_unavailable": "The scanner is not available. Type the details in."
+  },
+  "errors": {
+    "button_not_pressed": "The module is waiting for its buttons. Press WLAN and Wireless together for 1 second, then press Connect again within 5 minutes.",
+    "wrong_credentials": "The login or password is not correct. Compare them with the label on the module.",
+    "token_rejected": "The module no longer accepts this connection. Press the buttons on the module and connect again.",
+    "token_list_full": "The module has no room for another connection. Remove the access of another app or integration first.",
+    "unreachable": "Homey cannot reach the module. Check the IP address, and that the module has firmware 15.00.01 or later.",
+    "unexpected_response": "The module gave an unexpected answer. Try again in a minute.",
+    "not_found": "The module does not report its firmware version, so Homey cannot use it.",
+    "host_invalid": "Enter the IP address of the module, for example 192.168.1.50.",
+    "credentials_missing": "Enter the login and the password from the label.",
+    "connect_first": "Connect to the module first."
+  },
+  "device": {
+    "pair_again": "The module no longer accepts this connection. Add the heat pump again and press Connect. Your device and its history stay.",
+    "unreachable": "Homey cannot reach the K 40 RF module. Check that it is on and has the IP address from the device settings.",
+    "read_only": "This can only be read. Change it on the heat pump or in the Bosch app."
+  }
+}

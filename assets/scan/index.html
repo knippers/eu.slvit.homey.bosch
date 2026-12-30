@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!--
+  Live QR scanner. The Homey app loads pairing pages over HTTP, where browsers
+  block the camera. Homey also serves this file over HTTPS on the local network,
+  so the pairing page opens it there. The scanned text goes straight to the app
+  on Homey, with the one-time code from the address.
+-->
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Bosch Heat Pump</title>
+    <style>
+      body { margin: 0; background: #000; color: #fff; font: 17px/1.4 -apple-system, Roboto, sans-serif; }
+      video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #frame { position: fixed; top: 50%; left: 50%; width: 65vmin; height: 65vmin; transform: translate(-50%, -50%); border: 3px solid #fff; border-radius: 16px; box-sizing: border-box; }
+      #message { position: fixed; top: 0; left: 0; right: 0; padding: 20px 20px 16px; background: rgba(0, 0, 0, 0.6); text-align: center; }
+      #retry { position: fixed; bottom: 32px; left: 20px; right: 20px; padding: 14px; border: 0; border-radius: 10px; font: inherit; font-weight: 600; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+
+  <body>
+    <video id="video" playsinline muted></video>
+    <div id="frame" hidden></div>
+    <div id="message" role="status"></div>
+    <button id="retry" hidden></button>
+
+    <script src="zxing-reader.js"></script>
+    <script>
+      const TEXTS = {
+        en: {
+          start: "Allow the camera to scan the QR code.",
+          aim: "Point the camera at the QR code. It scans by itself.",
+          tip: "Still scanning. Hold the phone about 20 cm away and keep it still. More light helps.",
+          sending: "Code read. Sending it to Homey…",
+          done: "Done. Close this page to return to Homey.",
+          camera: "The camera does not open ({reason}). Close this page and type in the details.",
+          expired: "Homey did not accept the code. Close this page and press the scan button again.",
+          retry: "Try again",
+        },
+        nl: {
+          start: "Geef toegang tot de camera om de QR-code te scannen.",
+          aim: "Richt de camera op de QR-code. Het scannen gaat vanzelf.",
+          tip: "Nog aan het scannen. Houd de telefoon op ongeveer 20 cm en houd hem stil. Meer licht helpt.",
+          sending: "Code gelezen. Versturen naar Homey…",
+          done: "Klaar. Sluit deze pagina om terug te gaan naar Homey.",
+          camera: "De camera opent niet ({reason}). Sluit deze pagina en typ de gegevens over.",
+          expired: "Homey heeft de code niet geaccepteerd. Sluit deze pagina en druk opnieuw op de scanknop.",
+          retry: "Opnieuw proberen",
+        },
+      };
+      const [code, language] = location.hash.slice(1).split(",");
+      const texts = TEXTS[language] || TEXTS.en;
+      const appId = location.pathname.split("/")[2];
+      const $ = (id) => document.getElementById(id);
+      let stream = null;
+
+      function show(message, retry) {
+        $("message").textContent = message;
+        $("retry").hidden = !retry;
+      }
+
+      function stop() {
+        if (stream) stream.getTracks().forEach((track) => track.stop());
+        stream = null;
+        $("video").srcObject = null;
+        $("frame").hidden = true;
+      }
+
+      async function send(text) {
+        show(texts.sending);
+        const response = await fetch("/api/app/" + appId + "/scan", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code, text }),
+        }).catch(() => null);
+        if (!response || !response.ok) return show(texts.expired);
+        show(texts.done);
+        window.close();
+      }
+
+      // The code is printed in brown on grey. jsQR does not read that, zxing does.
+      const TIP_AFTER_MS = 8000;
+      async function loadReader() {
+        try {
+          const response = await fetch("zxing_reader.wasm");
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          await ZXingWASM.prepareZXingModule({
+            overrides: { wasmBinary: await response.arrayBuffer() },
+            fireImmediately: true,
+          });
+        } catch (err) {
+          console.error(err);
+          throw new Error("scanner not loaded");
+        }
+      }
+
+      async function scanFrames() {
+        const video = $("video");
+        const canvas = document.createElement("canvas");
+        const context = canvas.getContext("2d", { willReadFrequently: true });
+        const tipAt = Date.now() + TIP_AFTER_MS;
+        while (stream) {
+          const side = Math.min(video.videoWidth, video.videoHeight);
+          if (side) {
+            const size = Math.min(side, 1080);
+            if (canvas.width !== size) canvas.width = canvas.height = size;
+            context.drawImage(
+              video,
+              (video.videoWidth - side) / 2,
+              (video.videoHeight - side) / 2,
+              side, side, 0, 0, size, size
+            );
+            const [result] = await ZXingWASM.readBarcodes(
+              context.getImageData(0, 0, size, size),
+              { formats: ["QRCode"], maxNumberOfSymbols: 1 }
+            );
+            if (stream && result && result.isValid && result.text) {
+              stop();
+              return send(result.text);
+            }
+          }
+          if (stream && Date.now() > tipAt) show(texts.tip);
+          await new Promise((resolve) => setTimeout(resolve, 100));
+        }
+      }
+
+      async function start() {
+        show(texts.start);
+        try {
+          if (!navigator.mediaDevices) throw new Error("no secure connection");
+          await loadReader();
+          stream = await navigator.mediaDevices.getUserMedia({
+            audio: false,
+            video: { facingMode: "environment", width: { ideal: 1920 }, height: { ideal: 1080 } },
+          });
+          $("video").srcObject = stream;
+          await $("video").play();
+          $("frame").hidden = false;
+          show(texts.aim);
+          await scanFrames();
+        } catch (err) {
+          stop();
+          const reason = err.name && err.name !== "Error" ? err.name : err.message;
+          show(texts.camera.replace("{reason}", reason), true);
+        }
+      }
+
+      $("retry").textContent = texts.retry;
+      $("retry").onclick = () => location.reload();
+      window.addEventListener("pagehide", stop);
+      start();
+    </script>
+  </body>
+</html>

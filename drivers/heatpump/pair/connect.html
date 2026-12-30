@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      #k40 .hint { font-size: 14px; opacity: 0.75; margin: 4px 0 12px; }
+      #k40 .status { font-size: 14px; margin: 8px 0; }
+      #k40 .wide { width: 100%; }
+      #k40 #raw { word-break: break-all; font-family: monospace; }
+      #k40 #info { width: 100%; margin: 8px 0 16px; border-collapse: collapse; }
+      #k40 #info td { padding: 6px 0; vertical-align: top; }
+      #k40 #info td:last-child { text-align: right; font-weight: bold; }
+      #k40 #host_row { display: flex; gap: 8px; }
+      #k40 #host_row input { flex: 1; min-width: 0; }
+      #k40 #search { width: 48px; padding: 0; display: flex; align-items: center; justify-content: center; }
+      #k40 #search svg { width: 22px; height: 22px; }
+      #k40 #search:disabled { opacity: 0.4; }
+      #k40 #modules button { margin-bottom: 8px; }
+      #k40 .banner { display: flex; align-items: center; gap: 10px; margin: 8px 0 12px; font-size: 22px; font-weight: bold; }
+      #k40 .banner svg { flex: none; width: 32px; height: 32px; }
+      #k40 .good { color: #1e9e4a; }
+      #k40 .bad { color: #d93025; }
+      #k40 #failure_text { margin: 0 0 16px; }
+      #k40 [hidden] { display: none !important; }
+    </style>
+  </head>
+
+  <body>
+    <div id="k40">
+    <form id="form">
+      <fieldset class="homey-form-fieldset">
+        <legend class="homey-form-legend" data-i18n="pair.find_title"></legend>
+        <div class="homey-form-group">
+          <label class="homey-form-label" for="host" data-i18n="pair.host"></label>
+          <div id="host_row">
+            <input class="homey-form-input" id="host" type="text" placeholder="192.168.1.50" autocomplete="off" autocapitalize="off" />
+            <button type="button" id="search" class="homey-button-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M15.5 15.5 21 21" /></svg>
+            </button>
+          </div>
+        </div>
+        <p class="status" id="found" role="status"></p>
+        <div id="modules"></div>
+      </fieldset>
+
+      <fieldset class="homey-form-fieldset">
+        <legend class="homey-form-legend" data-i18n="pair.label_title"></legend>
+        <p class="hint" data-i18n="pair.label_text"></p>
+        <button type="button" id="scan" class="homey-button-secondary wide" data-i18n="pair.scan"></button>
+        <p class="status" id="scan_status" role="status" hidden></p>
+        <details id="raw_box" hidden>
+          <summary data-i18n="pair.scan_raw"></summary>
+          <p class="hint" data-i18n="pair.scan_raw_warning"></p>
+          <p id="raw"></p>
+        </details>
+
+        <div class="homey-form-group">
+          <label class="homey-form-label" for="login" data-i18n="pair.login"></label>
+          <input class="homey-form-input" id="login" type="text" inputmode="numeric" autocomplete="off" />
+        </div>
+        <div class="homey-form-group">
+          <label class="homey-form-label" for="password" data-i18n="pair.password"></label>
+          <input class="homey-form-input" id="password" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
+          <p class="hint" data-i18n="pair.password_hint"></p>
+        </div>
+      </fieldset>
+
+      <fieldset class="homey-form-fieldset">
+        <legend class="homey-form-legend" data-i18n="pair.step3_title"></legend>
+        <p class="hint" data-i18n="pair.step3_text"></p>
+        <div id="failure" role="alert" hidden>
+          <div class="banner bad">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor" /><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" /></svg>
+            <span data-i18n="pair.not_connected"></span>
+          </div>
+          <p id="failure_text"></p>
+        </div>
+        <button type="submit" id="connect" class="homey-button-primary-full wide" data-i18n="pair.connect"></button>
+      </fieldset>
+    </form>
+
+    <div id="result" hidden>
+      <div class="banner good" role="status">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor" /><path d="M7 12.5l3.5 3.5L17 9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <span data-i18n="pair.connected"></span>
+      </div>
+      <table id="info"></table>
+      <button type="button" id="continue" class="homey-button-primary-full wide" data-i18n="pair.continue"></button>
+    </div>
+    </div>
+
+    <script>
+      // Homey loads every pairing step into one page, and its own steps use the
+      // global jQuery "$". So nothing here may become global.
+      (() => {
+      const $ = (id) => document.getElementById(id);
+      const t = (key, tokens) => Homey.__(key, tokens);
+
+      Homey.setTitle(t("pair.title"));
+      Homey.setSubtitle(t("pair.subtitle"));
+
+      // The code holds fields like "X:value;", with a 9-digit login, a password in
+      // four groups of four, and a MAC address. Bosch does not document the field
+      // names, so this goes by the shape of the values.
+      function parseLabel(text) {
+        const words = text.split(/[^A-Za-z0-9-]+/);
+        return {
+          login: words.find((word) => /^\d{9}$/.test(word)) || "",
+          password: words.find((word) => /^[A-Za-z0-9]{4}(-[A-Za-z0-9]{4})+$/.test(word)) || "",
+        };
+      }
+
+      function showScan(message, raw) {
+        $("scan_status").textContent = message;
+        $("scan_status").hidden = false;
+        $("raw").textContent = raw || "";
+        $("raw_box").hidden = !raw;
+      }
+
+      function useScan(text) {
+        const { login, password } = parseLabel(text);
+        if (login) $("login").value = login;
+        if (password) $("password").value = password;
+        showScan(t(login && password ? "pair.scan_ok" : "pair.scan_partial"), text);
+      }
+
+      // The camera is blocked on this page because Homey loads it over HTTP. The
+      // scanner is a separate page that Homey serves over HTTPS. Its address is
+      // fetched up front, because a popup may only open directly after a tap.
+      let scanUrl = null;
+      let waiting = false;
+
+      Homey.emit("scan_url")
+        .then((url) => { scanUrl = url; })
+        .catch(() => {});
+
+      async function waitForScan() {
+        if (waiting) return;
+        waiting = true;
+        while (waiting) {
+          const text = await Homey.emit("scan_result").catch(() => null);
+          if (text) {
+            waiting = false;
+            useScan(text);
+          } else {
+            await new Promise((resolve) => setTimeout(resolve, 1000));
+          }
+        }
+      }
+
+      $("scan").onclick = () => {
+        if (!scanUrl) return showScan(t("pair.scan_unavailable"));
+        Homey.popup(scanUrl);
+        showScan(t("pair.scan_waiting"));
+        waitForScan();
+      };
+
+      // Search for the module with mDNS.
+      const SEARCH_MS = 6000;
+
+      function useModule(module) {
+        $("host").value = module.address;
+        // The module announces the same 9-digit ID that serves as login.
+        if (/^\d{9}$/.test(module.id) && !$("login").value) $("login").value = module.id;
+        $("modules").textContent = "";
+        $("found").textContent = t("pair.found", { name: module.name });
+      }
+
+      async function search(replace) {
+        $("search").disabled = true;
+        $("modules").textContent = "";
+        $("found").textContent = t("pair.searching");
+        let modules = [];
+        const end = Date.now() + SEARCH_MS;
+        try {
+          while (!modules.length && Date.now() < end) {
+            modules = await Homey.emit("discover");
+            if (!modules.length) await new Promise((resolve) => setTimeout(resolve, 1000));
+          }
+        } catch (err) {
+          modules = [];
+        }
+        $("search").disabled = false;
+        // Do not overwrite an address typed while the page searched by itself.
+        if (!replace && $("host").value) {
+          $("found").textContent = "";
+        } else if (modules.length === 1) {
+          useModule(modules[0]);
+        } else if (modules.length) {
+          $("found").textContent = t("pair.found_more");
+          for (const module of modules) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "homey-button-secondary wide";
+            button.textContent = module.name + " (" + module.address + ")";
+            button.onclick = () => useModule(module);
+            $("modules").appendChild(button);
+          }
+        } else {
+          $("found").textContent = t("pair.not_found");
+        }
+      }
+
+      $("search").setAttribute("aria-label", t("pair.search"));
+      $("search").onclick = () => search(true);
+      search(false);
+
+      function showInfo(info) {
+        const type = info.heatPumpType && t("pair.types." + info.heatPumpType);
+        const module = [info.brand, info.hardware].filter(Boolean).join(" ");
+        const rows = [
+          ["pair.info_product", info.productName],
+          ["pair.info_type", type || info.systemType],
+          ["pair.info_module", module],
+          ["pair.info_firmware", info.firmware],
+          ["pair.info_api", info.apiVersion],
+          ["pair.info_metrics", t("pair.metrics_count", {
+            found: info.metricsFound.length,
+            total: info.metricsFound.length + info.metricsMissing.length,
+          })],
+        ];
+        $("info").textContent = "";
+        for (const [label, value] of rows) {
+          if (!value) continue;
+          const row = $("info").insertRow();
+          row.insertCell().textContent = t(label);
+          row.insertCell().textContent = value;
+        }
+        $("form").hidden = true;
+        $("result").hidden = false;
+        window.scrollTo(0, 0);
+      }
+
+      $("form").onsubmit = async (event) => {
+        event.preventDefault();
+        waiting = false;
+        $("failure").hidden = true;
+        Homey.showLoadingOverlay();
+        try {
+          showInfo(await Homey.emit("connect", {
+            host: $("host").value,
+            login: $("login").value,
+            password: $("password").value,
+          }));
+        } catch (err) {
+          $("failure_text").textContent = (err && err.message) || String(err);
+          $("failure").hidden = false;
+          $("failure").scrollIntoView({ block: "center" });
+        } finally {
+          Homey.hideLoadingOverlay();
+        }
+      };
+
+      $("continue").onclick = () => Homey.showView("list_devices");
+      })();
+    </script>
+  </body>
+</html>

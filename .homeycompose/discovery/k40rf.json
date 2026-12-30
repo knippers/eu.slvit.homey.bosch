@@ -1,0 +1,6 @@
+{
+  "type": "mdns-sd",
+  "mdns-sd": { "name": "hvac-open-api", "protocol": "tcp" },
+  "id": "{{txt.uuid}}",
+  "conditions": []
+}
