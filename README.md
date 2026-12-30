@@ -64,7 +64,7 @@ To update later, run `git pull`, `npm install` and `homey app install` again.
 4. Press the **WLAN** and **Wireless** buttons on the module together for 1 second. The LEDs blink blue.
 5. Tap **Connect** within 5 minutes, then **Continue**, and add the heat pump.
 
-The scanner was tried on iOS, not yet on Android. Typing the details always works.
+The scanner was tried on iOS and in Chrome on macOS, not yet on Android. Typing the details always works.
 
 ## If something goes wrong
 
